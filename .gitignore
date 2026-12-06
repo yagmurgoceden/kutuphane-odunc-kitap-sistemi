@@ -1,43 +1,11 @@
-# İşletim sistemi
-.DS_Store
-Thumbs.db
-
-# Editör / IDE
-.idea/
-.vscode/
-*.iml
-*.swp
-
-# Gizli ayarlar (şifre, anahtar vb. ASLA commitlenmemeli)
-.env
-*.env
-config.local.*
-secrets.*
-
-# Loglar ve geçici dosyalar
-*.log
-logs/
-tmp/
-*.tmp
-
-# Derleme çıktıları
-target/
-build/
-dist/
-out/
-bin/
-*.class
-*.jar
-
-# Python
 __pycache__/
 *.pyc
-venv/
+.pytest_cache/
 .venv/
-
-# Node.js
-node_modules/
-
-# Veritabanı yedekleri
-*.bak
-*.dump
+venv/
+*.db
+.env
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
