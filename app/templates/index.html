@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kütüphane Ödünç Kitap Sistemi</title>
+<style>
+  :root { --bg:#f5f6fa; --card:#fff; --ink:#1f2430; --muted:#667085; --brand:#3b5bdb; --ok:#2f9e44; --err:#e03131; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, Arial, sans-serif; background:var(--bg); color:var(--ink); }
+  header { background:var(--brand); color:#fff; padding:16px 24px; }
+  header h1 { margin:0; font-size:1.25rem; }
+  header small { opacity:.8; }
+  main { max-width:1000px; margin:20px auto; padding:0 16px; display:grid; gap:16px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  section { background:var(--card); border-radius:10px; padding:16px; box-shadow:0 1px 3px rgba(0,0,0,.08); }
+  section.wide { grid-column: 1 / -1; }
+  h2 { margin:0 0 10px; font-size:1.05rem; }
+  form { display:grid; gap:8px; }
+  input, select, button { padding:8px 10px; font-size:.95rem; border:1px solid #cdd2dc; border-radius:6px; }
+  button { background:var(--brand); color:#fff; border:none; cursor:pointer; }
+  button.small { padding:4px 10px; font-size:.85rem; }
+  table { width:100%; border-collapse:collapse; font-size:.9rem; }
+  th, td { text-align:left; padding:6px 8px; border-bottom:1px solid #eceef3; }
+  th { color:var(--muted); font-weight:600; }
+  #msg { position:fixed; bottom:16px; left:50%; transform:translateX(-50%); padding:10px 18px; border-radius:8px; color:#fff; display:none; }
+  #msg.ok { background:var(--ok); } #msg.err { background:var(--err); }
+  .row { display:flex; gap:8px; } .row > * { flex:1; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Kütüphane Ödünç Kitap Sistemi</h1>
+  <small>v{{ version }} · <a href="/health" style="color:#fff">/health</a></small>
+</header>
+<main>
+  <section>
+    <h2>1. Kitap ekle</h2>
+    <form id="bookForm">
+      <input name="isbn" placeholder="ISBN" required>
+      <input name="title" placeholder="Kitap adı" required>
+      <input name="author" placeholder="Yazar" required>
+      <input name="copies" type="number" min="1" value="1" placeholder="Adet">
+      <button>Ekle</button>
+    </form>
+  </section>
+
+  <section>
+    <h2>3. Üye ekle</h2>
+    <form id="memberForm">
+      <input name="name" placeholder="Ad soyad" required>
+      <input name="email" type="email" placeholder="E-posta" required>
+      <button>Ekle</button>
+    </form>
+  </section>
+
+  <section>
+    <h2>4. Ödünç ver</h2>
+    <form id="loanForm">
+      <select name="book_id" id="bookSelect" required></select>
+      <select name="member_id" id="memberSelect" required></select>
+      <button>Ödünç ver (14 gün)</button>
+    </form>
+  </section>
+
+  <section class="wide">
+    <h2>2. Kitap ara / listele</h2>
+    <div class="row" style="margin-bottom:8px">
+      <input id="q" placeholder="Başlık, yazar veya ISBN ile ara...">
+    </div>
+    <table><thead><tr><th>ID</th><th>ISBN</th><th>Kitap</th><th>Yazar</th><th>Müsait / Toplam</th></tr></thead>
+      <tbody id="bookRows"></tbody></table>
+  </section>
+
+  <section class="wide">
+    <h2>5. Aktif ödünçler ve iade</h2>
+    <table><thead><tr><th>ID</th><th>Kitap</th><th>Üye</th><th>Son teslim</th><th></th></tr></thead>
+      <tbody id="loanRows"></tbody></table>
+  </section>
+</main>
+<div id="msg"></div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function toast(text, ok = true) {
+  const m = $("msg"); m.textContent = text; m.className = ok ? "ok" : "err"; m.style.display = "block";
+  setTimeout(() => m.style.display = "none", 3000);
+}
+
+async function api(path, options = {}) {
+  const res = await fetch(path, { headers: {"Content-Type": "application/json"}, ...options });
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error || "Hata");
+  return data;
+}
+
+async function loadBooks() {
+  const books = await api("/books?q=" + encodeURIComponent($("q").value));
+  $("bookRows").innerHTML = books.map(b =>
+    `<tr><td>${b.id}</td><td>${esc(b.isbn)}</td><td>${esc(b.title)}</td><td>${esc(b.author)}</td><td>${b.available_copies} / ${b.total_copies}</td></tr>`).join("")
+    || `<tr><td colspan="5">Kayıt yok.</td></tr>`;
+  const all = await api("/books");
+  $("bookSelect").innerHTML = all.map(b => `<option value="${b.id}">${esc(b.title)} (${b.available_copies} müsait)</option>`).join("");
+}
+
+async function loadMembers() {
+  const members = await api("/members");
+  $("memberSelect").innerHTML = members.map(m => `<option value="${m.id}">${esc(m.name)}</option>`).join("");
+}
+
+async function loadLoans() {
+  const loans = await api("/loans?active=1");
+  $("loanRows").innerHTML = loans.map(l =>
+    `<tr><td>${l.id}</td><td>${esc(l.book_title)}</td><td>${esc(l.member_name)}</td><td>${l.due_date}</td>
+     <td><button class="small" onclick="returnLoan(${l.id})">İade al</button></td></tr>`).join("")
+    || `<tr><td colspan="5">Aktif ödünç yok.</td></tr>`;
+}
+
+async function refresh() { await Promise.all([loadBooks(), loadMembers(), loadLoans()]); }
+
+async function returnLoan(id) {
+  try {
+    const loan = await api(`/loans/${id}/return`, { method: "POST" });
+    toast(loan.fee > 0 ? `İade alındı. Gecikme cezası: ${loan.fee.toFixed(2)} TL` : "İade alındı.");
+    refresh();
+  } catch (e) { toast(e.message, false); }
+}
+
+function bind(formId, path, transform, okText) {
+  $(formId).addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    const data = transform(Object.fromEntries(new FormData(ev.target)));
+    try {
+      await api(path, { method: "POST", body: JSON.stringify(data) });
+      toast(okText); ev.target.reset(); refresh();
+    } catch (e) { toast(e.message, false); }
+  });
+}
+
+bind("bookForm", "/books", d => ({...d, copies: parseInt(d.copies || "1", 10)}), "Kitap eklendi.");
+bind("memberForm", "/members", d => d, "Üye eklendi.");
+bind("loanForm", "/loans", d => ({book_id: parseInt(d.book_id, 10), member_id: parseInt(d.member_id, 10)}), "Ödünç verildi.");
+$("q").addEventListener("input", loadBooks);
+refresh();
+</script>
+</body>
+</html>
