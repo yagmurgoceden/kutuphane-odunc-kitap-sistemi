@@ -1,0 +1,13 @@
+# Render Blueprint: Render'da "New > Blueprint" ile bu depo seçilirse servis otomatik kurulur.
+services:
+  - type: web
+    name: kutuphane-odunc-kitap-sistemi
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    autoDeploy: false   # Dağıtımı GitHub Actions'taki deploy hook tetikler (CD)
+    envVars:
+      - key: DATABASE_PATH
+        value: /tmp/library.db   # Ücretsiz planda disk kalıcı değildir
+      - key: LOG_LEVEL
+        value: INFO
