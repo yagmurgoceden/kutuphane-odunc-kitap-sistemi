@@ -7,8 +7,8 @@ Küçük bir kütüphanenin kitap, üye ve ödünç/iade işlemlerini yöneten, 
 | | Bağlantı |
 |---|---|
 | GitHub deposu | https://github.com/yagmurgoceden/kutuphane-odunc-kitap-sistemi |
-| Kanban panosu (Trello) | _Trello pano bağlantısı buraya_ |
-| Canlı uygulama (Cloud) | _Render uygulama adresi buraya_ |
+| Kanban panosu (Trello) | https://trello.com/b/n3tc7D9y/kutuphane-kitap-odunc-sistemi-kanban |
+| Canlı uygulama (Cloud) | https://kutuphane-odunc-kitap-sistemi.onrender.com |
 | CI/CD pipeline | https://github.com/yagmurgoceden/kutuphane-odunc-kitap-sistemi/actions |
 
 ## Temel fonksiyonlar

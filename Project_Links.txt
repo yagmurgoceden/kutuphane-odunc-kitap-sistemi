@@ -2,9 +2,9 @@ Proje: Kütüphane Ödünç Kitap Sistemi
 Öğrenci: Yağmur Göçeden
 
 Git Repository URL : https://github.com/yagmurgoceden/kutuphane-odunc-kitap-sistemi
-Kanban Board URL   : <Trello pano bağlantısını buraya yapıştır (pano paylaşıma açık/görünür olmalı)>
-Cloud Application  : <Render uygulama adresini buraya yapıştır, ör. https://....onrender.com>
-Health Check       : <Render uygulama adresi>/health
+Kanban Board URL   : https://trello.com/b/n3tc7D9y/kutuphane-kitap-odunc-sistemi-kanban
+Cloud Application  : https://kutuphane-odunc-kitap-sistemi.onrender.com
+Health Check       : https://kutuphane-odunc-kitap-sistemi.onrender.com/health
 
 CI/CD Pipeline (GitHub Actions) : https://github.com/yagmurgoceden/kutuphane-odunc-kitap-sistemi/actions
 CI yapılandırma dosyası         : https://github.com/yagmurgoceden/kutuphane-odunc-kitap-sistemi/blob/main/.github/workflows/ci.yml
