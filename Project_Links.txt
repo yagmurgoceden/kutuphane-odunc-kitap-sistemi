@@ -2,7 +2,7 @@ Proje: Kütüphane Ödünç Kitap Sistemi
 Öğrenci: Yağmur Göçeden
 
 Git Repository URL : https://github.com/yagmurgoceden/kutuphane-odunc-kitap-sistemi
-Kanban Board URL   : https://trello.com/b/n3tc7D9y/kutuphane-kitap-odunc-sistemi-kanban
+Kanban Board URL   : https://github.com/users/yagmurgoceden/projects/1
 Cloud Application  : https://kutuphane-odunc-kitap-sistemi.onrender.com
 Health Check       : https://kutuphane-odunc-kitap-sistemi.onrender.com/health
 

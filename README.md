@@ -7,7 +7,7 @@ Küçük bir kütüphanenin kitap, üye ve ödünç/iade işlemlerini yöneten, 
 | | Bağlantı |
 |---|---|
 | GitHub deposu | https://github.com/yagmurgoceden/kutuphane-odunc-kitap-sistemi |
-| Kanban panosu (Trello) | https://trello.com/b/n3tc7D9y/kutuphane-kitap-odunc-sistemi-kanban |
+| Kanban panosu (GitHub Projects) | https://github.com/users/yagmurgoceden/projects/1 |
 | Canlı uygulama (Cloud) | https://kutuphane-odunc-kitap-sistemi.onrender.com |
 | CI/CD pipeline | https://github.com/yagmurgoceden/kutuphane-odunc-kitap-sistemi/actions |
 
@@ -88,7 +88,7 @@ Tarayıcıda http://localhost:8000 adresini aç. Verinin container silinse de ka
 | Docker | `Dockerfile` (python:3.12-slim + gunicorn) |
 | CD / Cloud | Render üzerinde Docker olarak çalışır, `main`'e push sonrası deploy hook ile otomatik dağıtılır (`render.yaml`) |
 | Monitoring & Logging | `/health` uç noktası, stdout logları (Render > Logs), Render health check |
-| Proje takibi | Trello Kanban panosu (To Do / In Progress / Done) |
+| Proje takibi | GitHub Projects Kanban panosu (Todo / In Progress / Done) |
 
 Ayrıntılı mimari: [docs/architecture.md](docs/architecture.md)
 
