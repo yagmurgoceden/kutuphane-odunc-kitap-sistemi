@@ -83,7 +83,7 @@ Tarayıcıda http://localhost:8000 adresini aç. Verinin container silinse de ka
 | Bileşen | Nasıl yapıldı |
 |---|---|
 | Sürüm kontrolü | Git + GitHub; `main`, `develop` ve `feature/*` branch'leri, Pull Request ile birleştirme |
-| Otomatik test | `pytest`, 15 test (`tests/`) |
+| Otomatik test | `pytest`, 16 test (`tests/`) |
 | CI | GitHub Actions: `.github/workflows/ci.yml` (test → docker build → deploy) |
 | Docker | `Dockerfile` (python:3.12-slim + gunicorn) |
 | CD / Cloud | Render üzerinde Docker olarak çalışır, `main`'e push sonrası deploy hook ile otomatik dağıtılır (`render.yaml`) |
@@ -111,5 +111,5 @@ Ayrıntılı mimari: [docs/architecture.md](docs/architecture.md)
 
 ## Bilinen sınırlar
 
-- Ücretsiz Render planında disk kalıcı değildir; uygulama yeniden başladığında SQLite verisi sıfırlanabilir.
+- Ücretsiz Render planında disk kalıcı değildir; uygulama yeniden başladığında SQLite verisi sıfırlanabilir. Bu yüzden veritabanı boş açıldığında örnek veriler otomatik yüklenir (`app/seed.py`; kapatmak için `SEED_DEMO_DATA=0`).
 - Kullanıcı girişi ve ceza ödeme sistemi bu projenin kapsamı dışındadır.
