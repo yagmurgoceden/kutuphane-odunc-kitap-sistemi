@@ -7,8 +7,9 @@ import time
 from flask import Flask, g, jsonify, request
 from werkzeug.exceptions import HTTPException
 
-from .db import close_db, init_db
+from .db import close_db, get_db, init_db
 from .routes import bp
+from .seed import seed_if_empty
 from .services import ServiceError
 
 
@@ -60,5 +61,10 @@ def create_app(test_config=None):
     app.teardown_appcontext(close_db)
     app.register_blueprint(bp)
     init_db(app)
+    # Örnek veri: testlerde kapalı; SEED_DEMO_DATA=0 ile de kapatılabilir.
+    if not app.config.get("TESTING") and os.environ.get("SEED_DEMO_DATA", "1") != "0":
+        with app.app_context():
+            if seed_if_empty(get_db()):
+                app.logger.info("Veritabanı boştu: örnek veriler yüklendi.")
     app.logger.info("Uygulama başlatıldı (veritabanı: %s)", app.config["DATABASE"])
     return app
