@@ -46,3 +46,14 @@ def test_unknown_route_returns_json_404(client):
     res = client.get("/yok-boyle-bir-sayfa")
     assert res.status_code == 404
     assert res.get_json()["error"]
+
+
+def test_seed_demo_data_loaded_only_when_empty(tmp_path):
+    """Boş veritabanına örnek veri yüklenir; ikinci başlatmada tekrarlanmaz."""
+    from app import create_app
+    cfg = {"DATABASE": str(tmp_path / "seed.db")}
+    first = create_app(cfg).test_client()
+    assert len(first.get("/books").get_json()) == 5
+    assert len(first.get("/members").get_json()) == 3
+    again = create_app(cfg).test_client()  # veri dolu: tekrar eklenmemeli
+    assert len(again.get("/books").get_json()) == 5
